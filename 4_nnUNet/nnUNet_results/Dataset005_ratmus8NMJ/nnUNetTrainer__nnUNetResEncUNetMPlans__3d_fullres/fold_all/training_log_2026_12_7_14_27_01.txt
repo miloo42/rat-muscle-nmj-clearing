@@ -1,0 +1,68 @@
+
+#######################################################################
+Please cite the following paper when using nnU-Net:
+Isensee, F., Jaeger, P. F., Kohl, S. A., Petersen, J., & Maier-Hein, K. H. (2021). nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. Nature methods, 18(2), 203-211.
+#######################################################################
+ 
+2026-12-07 14:27:03.156149: do_dummy_2d_data_aug: False 
+
+This is the configuration used by this training:
+Configuration name: 3d_fullres
+ {'data_identifier': 'nnUNetPlans_3d_fullres', 'preprocessor_name': 'DefaultPreprocessor', 'batch_size': 2, 'patch_size': [128, 128, 128], 'median_image_size_in_voxels': [256.0, 256.0, 256.0], 'spacing': [1.0, 1.0, 1.0], 'normalization_schemes': ['CTNormalization'], 'use_mask_for_norm': [False], 'resampling_fn_data': 'resample_data_or_seg_to_shape', 'resampling_fn_seg': 'resample_data_or_seg_to_shape', 'resampling_fn_data_kwargs': {'is_seg': False, 'order': 3, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_seg_kwargs': {'is_seg': True, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_probabilities': 'resample_data_or_seg_to_shape', 'resampling_fn_probabilities_kwargs': {'is_seg': False, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'architecture': {'network_class_name': 'dynamic_network_architectures.architectures.unet.ResidualEncoderUNet', 'arch_kwargs': {'n_stages': 6, 'features_per_stage': [32, 64, 128, 256, 320, 320], 'conv_op': 'torch.nn.modules.conv.Conv3d', 'kernel_sizes': [[3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3]], 'strides': [[1, 1, 1], [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 2]], 'n_blocks_per_stage': [1, 3, 4, 6, 6, 6], 'n_conv_per_stage_decoder': [1, 1, 1, 1, 1], 'conv_bias': True, 'norm_op': 'torch.nn.modules.instancenorm.InstanceNorm3d', 'norm_op_kwargs': {'eps': 1e-05, 'affine': True}, 'dropout_op': None, 'dropout_op_kwargs': None, 'nonlin': 'torch.nn.LeakyReLU', 'nonlin_kwargs': {'inplace': True}}, '_kw_requires_import': ['conv_op', 'norm_op', 'dropout_op', 'nonlin']}, 'batch_dice': True} 
+ 
+These are the global plan.json settings:
+ {'dataset_name': 'Dataset005_ratmus8NMJ', 'plans_name': 'nnUNetResEncUNetMPlans', 'original_median_spacing_after_transp': [1.0, 1.0, 1.0], 'original_median_shape_after_transp': [256, 256, 256], 'image_reader_writer': 'Tiff3DIO', 'transpose_forward': [0, 1, 2], 'transpose_backward': [0, 1, 2], 'experiment_planner_used': 'nnUNetPlannerResEncM', 'label_manager': 'LabelManager', 'foreground_intensity_properties_per_channel': {'0': {'max': 36639.0, 'mean': 5211.76471056, 'median': 4279.0, 'min': 934.0, 'percentile_00_5': 1556.0, 'percentile_99_5': 21311.0, 'std': 3143.196797256678}}} 
+ 
+2026-12-07 14:27:10.821425: Unable to plot network architecture: 
+2026-12-07 14:27:10.827955: No module named 'hiddenlayer' 
+2026-12-07 14:27:10.885036:  
+2026-12-07 14:27:10.894058: Epoch 0 
+2026-12-07 14:27:10.900346: Current learning rate: 0.01 
+2026-12-07 14:30:40.463891: train_loss 0.0153 
+2026-12-07 14:30:40.463891: val_loss -0.0856 
+2026-12-07 14:30:40.473949: Pseudo dice [np.float32(0.1949)] 
+2026-12-07 14:30:40.485365: Epoch time: 209.59 s 
+2026-12-07 14:30:40.489995: Yayy! New best EMA pseudo Dice: 0.1949000060558319 
+2026-12-07 14:30:41.808188:  
+2026-12-07 14:30:41.808188: Epoch 1 
+2026-12-07 14:30:41.808188: Current learning rate: 0.00999 
+2026-12-07 14:34:00.776136: train_loss -0.2655 
+2026-12-07 14:34:00.785292: val_loss -0.4273 
+2026-12-07 14:34:00.785292: Pseudo dice [np.float32(0.7241)] 
+2026-12-07 14:34:00.801095: Epoch time: 198.97 s 
+2026-12-07 14:34:00.807489: Yayy! New best EMA pseudo Dice: 0.24789999425411224 
+2026-12-07 14:34:02.189849:  
+2026-12-07 14:34:02.189849: Epoch 2 
+2026-12-07 14:34:02.189849: Current learning rate: 0.00998 
+2026-12-07 14:37:21.165407: train_loss -0.48 
+2026-12-07 14:37:21.166399: val_loss -0.6624 
+2026-12-07 14:37:21.182908: Pseudo dice [np.float32(0.6692)] 
+2026-12-07 14:37:21.191784: Epoch time: 198.98 s 
+2026-12-07 14:37:21.198794: Yayy! New best EMA pseudo Dice: 0.28999999165534973 
+2026-12-07 14:37:22.326554:  
+2026-12-07 14:37:22.326554: Epoch 3 
+2026-12-07 14:37:22.339373: Current learning rate: 0.00997 
+2026-12-07 14:40:40.765395: train_loss -0.6082 
+2026-12-07 14:40:40.765395: val_loss -0.5475 
+2026-12-07 14:40:40.781242: Pseudo dice [np.float32(0.3833)] 
+2026-12-07 14:40:40.790770: Epoch time: 198.44 s 
+2026-12-07 14:40:40.797199: Yayy! New best EMA pseudo Dice: 0.2992999851703644 
+2026-12-07 14:40:42.356562:  
+2026-12-07 14:40:42.356562: Epoch 4 
+2026-12-07 14:40:42.356562: Current learning rate: 0.00996 
+2026-12-07 14:44:01.157569: train_loss -0.5966 
+2026-12-07 14:44:01.157569: val_loss -0.6864 
+2026-12-07 14:44:01.184140: Pseudo dice [np.float32(0.7387)] 
+2026-12-07 14:44:01.198103: Epoch time: 198.8 s 
+2026-12-07 14:44:01.204841: Yayy! New best EMA pseudo Dice: 0.3433000147342682 
+2026-12-07 14:44:02.314620:  
+2026-12-07 14:44:02.314620: Epoch 5 
+2026-12-07 14:44:02.325136: Current learning rate: 0.00995 
+2026-12-07 14:47:20.755298: train_loss -0.5976 
+2026-12-07 14:47:20.755298: val_loss -0.6963 
+2026-12-07 14:47:20.766661: Pseudo dice [np.float32(0.6917)] 
+2026-12-07 14:47:20.774649: Epoch time: 198.44 s 
+2026-12-07 14:47:20.780162: Yayy! New best EMA pseudo Dice: 0.3781000077724457 
+2026-12-07 14:47:21.890383:  
+2026-12-07 14:47:21.890383: Epoch 6 
+2026-12-07 14:47:21.904050: Current learning rate: 0.00995 

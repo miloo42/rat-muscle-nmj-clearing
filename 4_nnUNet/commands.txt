@@ -1,0 +1,64 @@
+# nnU-Net for ratmus8 (Dataset005_ratmus8NMJ)
+# Adapted from D:\Data\nnunet_test\commandstest.txt
+# https://github.com/MIC-DKFZ/nnUNet/blob/master/documentation/how_to_use_nnunet.md
+
+# environment: conda activate nnunet-env
+
+# in powershell
+
+$Env:nnUNet_raw="X:\2026_10_ratmus8\4_nnUNet\nnUNet_raw"
+$Env:nnUNet_preprocessed="X:\2026_10_ratmus8\4_nnUNet\nnUNet_preprocessed"
+$Env:nnUNet_results="X:\2026_10_ratmus8\4_nnUNet\nnUNet_results"
+$Env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+$Env:nnUNet_n_proc_DA=6   # default (12) ran out of the 32 GB RAM at epoch 27
+
+# in miniforge prompt
+
+set nnUNet_raw=X:\2026_10_ratmus8\4_nnUNet\nnUNet_raw
+set nnUNet_preprocessed=X:\2026_10_ratmus8\4_nnUNet\nnUNet_preprocessed
+set nnUNet_results=X:\2026_10_ratmus8\4_nnUNet\nnUNet_results
+set TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+set nnUNet_n_proc_DA=6
+
+
+# 1) build nnUNet_raw/Dataset005_ratmus8NMJ from 3_Labeling
+python prepare_ratmus8.py
+
+# 2) plan + preprocess (same planner as ratmus7 run 4)
+nnUNetv2_plan_and_preprocess -d 5 -pl nnUNetPlannerResEncM --verify_dataset_integrity
+
+# 3) train
+nnUNetv2_train 5 3d_fullres 0 --npz -device cuda -p nnUNetResEncUNetMPlans
+nnUNetv2_train 5 3d_fullres all --npz -device cuda -p nnUNetResEncUNetMPlans
+# used (2026-12-07): 250 epochs, ~200 s/epoch -> ~14 h on RTX 2000 Ada. Add --c to resume.
+nnUNetv2_train 5 3d_fullres all --npz -device cuda -p nnUNetResEncUNetMPlans -tr nnUNetTrainer_250epochs
+
+# 4) trained model folder for inference scripts:
+# X:\2026_10_ratmus8\4_nnUNet\nnUNet_results\Dataset005_ratmus8NMJ\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres
+
+# ---------------- Dataset006: round 1 + 2 + 3 (2026-12-08) ----------------
+# 39 train (round1 16, round2 15, round3 8), 8 val (one round3 chunk per image)
+# custom split in nnUNet_preprocessed\Dataset006_ratmus8NMJ\splits_final.json -> train FOLD 0, not 'all'
+python prepare_ratmus8_d6.py
+nnUNetv2_plan_and_preprocess -d 6 -pl nnUNetPlannerResEncM --verify_dataset_integrity -c 3d_fullres
+#   (re-check splits_final.json still exists after preprocessing; the prepare script writes it)
+
+# A) from scratch (recommended), ~14 h
+nnUNetv2_train 6 3d_fullres 0 --npz -device cuda -p nnUNetResEncUNetMPlans -tr nnUNetTrainer_250epochs
+
+# B) fine-tune from the round1 model (same plans: patch 128^3, batch 2, CT norm). LR restarts at 0.01.
+#    use a different trainer (e.g. 100 epochs, ~5.5 h) so it does not overwrite run A's folder
+nnUNetv2_train 6 3d_fullres 0 --npz -device cuda -p nnUNetResEncUNetMPlans -tr nnUNetTrainer_100epochs -pretrained_weights X:\2026_10_ratmus8\4_nnUNet\nnUNet_results\Dataset005_ratmus8NMJ\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\fold_all\checkpoint_final.pth
+
+# model folder (A):
+# X:\2026_10_ratmus8\4_nnUNet\nnUNet_results\Dataset006_ratmus8NMJ\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\fold_0
+
+# ---- 2026-12-09: what actually happened with Dataset006 ----
+# A) from scratch 250 ep (fold 0) COLLAPSED: val pseudo dice 0 from epoch 3, final model predicts nothing. Do not use.
+# B) used instead: fine-tune from round-1 model, 100 epochs, 66% foreground oversampling (custom trainer,
+#    copy in custom_trainers\, installed in nnunet-env ...\nnunetv2\training\nnUNetTrainer\variants\ratmus8\)
+#    nnUNetv2_train.exe gave "Access is denied" -> launch through python:
+python -c "import sys; from nnunetv2.run.run_training import run_training_entry; sys.argv=['nnUNetv2_train']+sys.argv[1:]; run_training_entry()" 6 3d_fullres 0 --npz -device cuda -p nnUNetResEncUNetMPlans -tr nnUNetTrainer_100epochs_os66 -pretrained_weights X:\2026_10_ratmus8\4_nnUNet\nnUNet_results\Dataset005_ratmus8NMJ\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\fold_all\checkpoint_final.pth
+# model folder (use for inference, use_folds=(0,), checkpoint_final.pth):
+# X:\2026_10_ratmus8\4_nnUNet\nnUNet_results\Dataset006_ratmus8NMJ\nnUNetTrainer_100epochs_os66__nnUNetResEncUNetMPlans__3d_fullres
+# val comparison: python evaluate_on_val.py <name> <model_folder> <fold|all>  -> evaluation\<name>_val.csv

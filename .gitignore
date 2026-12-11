@@ -1,0 +1,140 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django / Flask / Scrapy stuff (kept minimal; delete if unused)
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+instance/
+.webassets-cache
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv / poetry / pdm
+Pipfile.lock
+poetry.lock
+.pdm.toml
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder / Rope / mypy / Pyre / Pytype / Ruff
+.spyderproject
+.spyproject
+.ropeproject
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# IDEs / editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Project-specific (ratmus8) ---
+
+# raw data and large generated volumes (zarr stores, chunk TIFFs, masks)
+1_Data/
+6_Postprocessing/tissue_masks/*.zarr
+5_Inference/out_*/
+
+*.zarr/
+*.zarr
+*.zgroup
+*.zarray
+*.zattrs
+
+# nnU-Net raw image/label folders (TIFFs + per-case spacing json)
+4_nnUNet/nnUNet_raw/*/imagesTr/
+4_nnUNet/nnUNet_raw/*/imagesTs/
+4_nnUNet/nnUNet_raw/*/labelsTr/
+
+# Images (chunks, labels, nnU-Net raw data / predictions)
+*.tif
+*.tiff
+
+# nnU-Net checkpoints and preprocessed / predicted arrays
+*.pth
+*.b2nd
+*.npz
+*.npy
+*.pkl
+
+# Dask worker scratch / spill
+dask_temp/
+*/dask_temp/
+dask-worker-space/

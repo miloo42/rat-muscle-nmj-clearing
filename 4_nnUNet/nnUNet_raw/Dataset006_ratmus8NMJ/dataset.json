@@ -1,0 +1,14 @@
+{
+    "channel_names": {
+        "0": "CT"
+    },
+    "labels": {
+        "background": 0,
+        "NMJ": 1
+    },
+    "numTraining": 47,
+    "file_ending": ".tif",
+    "licence": "Whoever converted this dataset was lazy and didn't look it up!",
+    "converted_by": "Please enter your name, especially when sharing datasets with others in a common infrastructure!",
+    "name": "Dataset006_ratmus8NMJ"
+}

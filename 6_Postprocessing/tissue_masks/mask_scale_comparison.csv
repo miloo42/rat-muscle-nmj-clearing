@@ -1,0 +1,2 @@
+sample_id,l2_shape,l3_vox_as_l2,l2_vox,volume_diff_%,dice,only_l3_up_%,only_l2_%,disagree_dist_median,disagree_dist_p95,disagree_dist_max,l2_threshold_pieces,l2_build_s
+2026_09_24_20B,2420x515x425,70061352,69918736,-0.2,0.9934,0.76,0.56,1.0,3.0,24.020824298928627,3167,26.7

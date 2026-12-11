@@ -1,0 +1,282 @@
+{
+    "foreground_mean": {
+        "Dice": 0.8828044718295536,
+        "FN": 327.9375,
+        "FP": 279.1875,
+        "IoU": 0.7918698379458584,
+        "TN": 16447027.375,
+        "TP": 1901.5,
+        "n_pred": 2180.6875,
+        "n_ref": 2229.4375
+    },
+    "mean": {
+        "1": {
+            "Dice": 0.8828044718295536,
+            "FN": 327.9375,
+            "FP": 279.1875,
+            "IoU": 0.7918698379458584,
+            "TN": 16447027.375,
+            "TP": 1901.5,
+            "n_pred": 2180.6875,
+            "n_ref": 2229.4375
+        }
+    },
+    "metric_per_case": [
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8820184790334044,
+                    "FN": 130,
+                    "FP": 202,
+                    "IoU": 0.7889383343928799,
+                    "TN": 16775643,
+                    "TP": 1241,
+                    "n_pred": 1443,
+                    "n_ref": 1371
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_000.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_000.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": NaN,
+                    "FN": 0,
+                    "FP": 0,
+                    "IoU": NaN,
+                    "TN": 16777216,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 0
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_001.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_001.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8614940686117345,
+                    "FN": 280,
+                    "FP": 584,
+                    "IoU": 0.7566882568290623,
+                    "TN": 16773665,
+                    "TP": 2687,
+                    "n_pred": 3271,
+                    "n_ref": 2967
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_002.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_002.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": NaN,
+                    "FN": 0,
+                    "FP": 0,
+                    "IoU": NaN,
+                    "TN": 16777216,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 0
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_003.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_003.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9105263157894737,
+                    "FN": 29,
+                    "FP": 39,
+                    "IoU": 0.8357487922705314,
+                    "TN": 16776802,
+                    "TP": 346,
+                    "n_pred": 385,
+                    "n_ref": 375
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_004.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_004.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": NaN,
+                    "FN": 0,
+                    "FP": 0,
+                    "IoU": NaN,
+                    "TN": 16777216,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 0
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_005.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_005.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8501765596098874,
+                    "FN": 4246,
+                    "FP": 2882,
+                    "IoU": 0.739397484644633,
+                    "TN": 16749864,
+                    "TP": 20224,
+                    "n_pred": 23106,
+                    "n_ref": 24470
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_006.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_006.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": NaN,
+                    "FN": 0,
+                    "FP": 0,
+                    "IoU": NaN,
+                    "TN": 11534336,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 0
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_007.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_007.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9054441260744985,
+                    "FN": 299,
+                    "FP": 262,
+                    "IoU": 0.8272251308900523,
+                    "TN": 16773969,
+                    "TP": 2686,
+                    "n_pred": 2948,
+                    "n_ref": 2985
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_008.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_008.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": NaN,
+                    "FN": 0,
+                    "FP": 0,
+                    "IoU": NaN,
+                    "TN": 16777216,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 0
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_009.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_009.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9265255292652553,
+                    "FN": 38,
+                    "FP": 21,
+                    "IoU": 0.8631090487238979,
+                    "TN": 16776785,
+                    "TP": 372,
+                    "n_pred": 393,
+                    "n_ref": 410
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_010.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_010.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": NaN,
+                    "FN": 0,
+                    "FP": 0,
+                    "IoU": NaN,
+                    "TN": 16777216,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 0
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_011.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_011.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": NaN,
+                    "FN": 0,
+                    "FP": 0,
+                    "IoU": NaN,
+                    "TN": 16777216,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 0
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_012.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_012.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": NaN,
+                    "FN": 0,
+                    "FP": 0,
+                    "IoU": NaN,
+                    "TN": 16777216,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 0
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_013.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_013.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9077688480673556,
+                    "FN": 169,
+                    "FP": 313,
+                    "IoU": 0.831114225648213,
+                    "TN": 16774362,
+                    "TP": 2372,
+                    "n_pred": 2685,
+                    "n_ref": 2541
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_014.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_014.tif"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8184818481848185,
+                    "FN": 56,
+                    "FP": 164,
+                    "IoU": 0.6927374301675978,
+                    "TN": 16776500,
+                    "TP": 496,
+                    "n_pred": 660,
+                    "n_ref": 552
+                }
+            },
+            "prediction_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_results\\Dataset005_ratmus8NMJ\\nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__3d_fullres\\fold_all\\validation\\image_015.tif",
+            "reference_file": "X:\\2026_10_ratmus8\\4_nnUNet\\nnUNet_preprocessed\\Dataset005_ratmus8NMJ\\gt_segmentations\\image_015.tif"
+        }
+    ]
+}

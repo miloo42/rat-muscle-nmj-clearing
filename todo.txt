@@ -1,0 +1,17 @@
+Clear label problems:
+
+16B r2random z27_y3_x3 (training): has a 1-voxel object, probably a stray click.
+17B r3bright z22_y6_x4 (validation): also has a 1-voxel stray object.
+
+Disagreements from the validation run, where either the model or the label is wrong:
+
+17B r3bright z22_y6_x4: the model misses 4 of 15 objects, one of them the stray voxel. The round-1 model also missed them. Check whether the other 3 are real NMJs.
+17L r3bright z11_y4_x3: both models predict about 1,550 voxels against 970 in your label, plus one extra object. Your labels may be too tight there, or there's a missed object. This chunk also had labels outside the tissue mask earlier.
+20B r3bright z22_y2_x3 and 22B r3bright z13_y7_x4: one extra predicted object each. Check whether these are objects you missed.
+
+Not yet labelled:
+
+17L r2random z23_y2_x1 (the blurry one): no semantic map, so it's left out. Label it only if you want blurry data in training.
+All 16 round-4 chunks still have the round-1 model's uncorrected predictions.
+
+done 2x 0 from round4

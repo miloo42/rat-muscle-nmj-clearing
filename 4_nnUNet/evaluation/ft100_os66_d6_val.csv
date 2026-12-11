@@ -1,0 +1,9 @@
+case,chunk,gt_vox,pred_vox,dice,gt_objects,gt_objects_found,pred_objects,pred_objects_false
+image_032,0_2026_09_24_20B_full_630_700_MFS2_2x2_A_50ms_manual_fused_r3bright_z22_y2_x3.tiff,1270,1159,0.9435981885549609,10,10,11,1
+image_034,1_2026_09_29_17L_full_630_700_MFS2_2x2_A_50ms_fused_r3bright_z11_y4_x3.tiff,970,1546,0.7511923688394276,7,7,8,1
+image_036,2_2026_09_29_23B_full_630_700_MFS2_2x2_A_50ms_fused_r3bright_z36_y4_x1.tiff,0,0,,0,0,0,0
+image_037,3_2026_10_08_22B_full_630_700_MFS2_2x2_A_50ms_fused_r3bright_z13_y7_x4.tiff,2757,2712,0.9475223989760468,16,16,17,1
+image_039,4_2026_10_09_16B_full_630_700_MFS2_2x2_A_50ms_fused_r3bright_z14_y2_x2.tiff,1696,1710,0.9506752789195537,17,16,16,0
+image_041,5_2026_10_09_21L_full_630_700_MFS2_2x2_A_50ms_fused_r3bright_z13_y3_x2.tiff,0,0,,0,0,0,0
+image_043,6_2026_10_13_20L_full_630_700_MFS2_2x2_A_50ms_fused_r3bright_z19_y4_x4.tiff,206,211,0.973621103117506,1,1,1,0
+image_045,7_2026_10_14_17B_full_630_700_MFS2_2x2_A_50ms_1_fused_r3bright_z22_y6_x4.tiff,2376,1654,0.7444168734491315,15,11,11,0
