@@ -10,24 +10,26 @@ Steps (algorithms copied unchanged from ratmus7):
         Only runs for samples that have label_props/<sample>_label_props.csv (from the
         object quantification, i.e. after full-volume inference). Otherwise skipped.
 
-The masks are at pyramid level 3 (8x downsampled), so steps 1-2 are in level-3 voxels;
-step 3 converts back to full-res voxels (DS = 8), like ratmus7.
+The masks are at pyramid level 2 (4x downsampled; ratmus7 used level 3), so steps 1-2 are in level-2
+voxels; step 3 converts back to full-res voxels (DS = 4).
 
 Folder layout (relative to this script, so it works on any machine / drive letter):
-  4_Postprocessing/
-      coord_system.py                  <- this script
-      tissue_masks/<sample>_mask_900_3.zarr
-      label_props/<sample>_label_props.csv      (optional, columns centroid-0/1/2)
-  outputs are written next to it: mask_volumes.csv, tube_coords/, label_props_coords/
+  6_Postprocessing/
+      tissue_mask/masks/<sample>_mask_1500_2.zarr
+      label_quantify/label_props/<sample>_label_props.csv   (optional, columns centroid-0/1/2;
+                                                             from quantify_inram.py or quantify_dask.py)
+      tube_coordinates/
+          coord_system.py              <- this script
+          outputs: mask_volumes.csv, tube_coords/, label_props_coords/
 
 Run:
-  python coord_system.py                 # root = folder of this script
-  python coord_system.py D:\some\4_Postprocessing
+  python coord_system.py                 # root = 6_Postprocessing (parent of this script's folder)
+  python coord_system.py D:\some\6_Postprocessing
 
 Requirements (Python >= 3.11): numpy scipy scikit-image skan zarr>=3 tifffile pandas
   e.g.  conda create -n coordenv -c conda-forge python=3.12 numpy scipy scikit-image skan "zarr>=3" tifffile pandas
   (tested here with skan 0.13.1, scikit-image 0.26.0, zarr 3.2.1; the masks are zarr v3 stores)
-RAM: ~1.5 GB per sample at a time (s/r maps are float64 on a ~130M-voxel level-3 mask).
+RAM: up to ~15 GB per sample at level 2 (~1 Gvoxel grid, ~110M mask voxels; skeletonize takes minutes).
 """
 import os
 import re
@@ -46,14 +48,15 @@ from skan import Skeleton
 from skimage.morphology import skeletonize
 
 # ---------------- settings ----------------
-ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent
-MASK_DIR = ROOT / "tissue_masks"
-LABEL_PROPS_DIR = ROOT / "label_props"
-TUBE_DIR = ROOT / "tube_coords"
-COORDS_DIR = ROOT / "label_props_coords"
-MASK_REGEX = r"^(\d{4}_\d\d_\d\d_[^_]+)_mask_.*\.zarr$"   # -> sample id, e.g. 2026_09_24_20B
-SPACING = (1.0, 1.0, 1.0)   # mask voxel spacing (level-3 voxels, like ratmus7)
-DS = 8.0                    # mask downsample factor vs full-res centroids (level 3 = 8x)
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent   # 6_Postprocessing
+OUT = ROOT / "tube_coordinates"
+MASK_DIR = ROOT / "tissue_mask" / "masks"
+LABEL_PROPS_DIR = ROOT / "label_quantify" / "label_props"
+TUBE_DIR = OUT / "tube_coords"
+COORDS_DIR = OUT / "label_props_coords"
+MASK_REGEX = r"^(\d{4}_\d\d_\d\d_[^_]+)_mask_1500_2\.zarr$"   # -> sample id; threshold-1500 level-2 masks only
+SPACING = (1.0, 1.0, 1.0)   # mask voxel spacing (level-2 voxels)
+DS = 4.0                    # mask downsample factor vs full-res centroids (level 2 = 4x)
 SKIP_EXISTING = True        # skip a sample in step 2 if its centerline csv already exists
 # ------------------------------------------
 
@@ -103,8 +106,8 @@ def build_tube_coords(mask, spacing=(1.0, 1.0, 1.0)):
     fg = np.column_stack(np.nonzero(mask))
     dist, idx = tree.query(fg * spacing)
 
-    s_map = np.full(mask.shape, np.nan)
-    r_map = np.full(mask.shape, np.nan)
+    s_map = np.full(mask.shape, np.nan, dtype=np.float32)   # float32 (ratmus7: float64) to halve RAM at level 2
+    r_map = np.full(mask.shape, np.nan, dtype=np.float32)
     vox = tuple(fg.T)
     s_map[vox] = arclen[idx]
     r_map[vox] = dist
@@ -149,12 +152,12 @@ if __name__ == "__main__":
     if not samples:
         sys.exit(f"no masks matching {MASK_REGEX} in {MASK_DIR}")
     print(f"root: {ROOT}\n{len(samples)} masks: {[s for s, _ in samples]}\n")
-    TUBE_DIR.mkdir(exist_ok=True)
+    TUBE_DIR.mkdir(parents=True, exist_ok=True)
 
     # 1. mask volumes
     rows = [{"sample_id": sid, "vol": int(load_mask(p).sum())} for sid, p in samples]
-    pd.DataFrame(rows).to_csv(ROOT / "mask_volumes.csv", index=False)
-    print(f"[1] saved {ROOT / 'mask_volumes.csv'}\n")
+    pd.DataFrame(rows).to_csv(OUT / "mask_volumes.csv", index=False)
+    print(f"[1] saved {OUT / 'mask_volumes.csv'}\n")
 
     # 2. tube coordinates per mask
     summary = []
@@ -200,14 +203,14 @@ if __name__ == "__main__":
         if not props_csv.exists():
             print(f"[3] {sid}: no {props_csv.name}, skipped")
             continue
-        COORDS_DIR.mkdir(exist_ok=True)
+        COORDS_DIR.mkdir(parents=True, exist_ok=True)
         cl_df = pd.read_csv(TUBE_DIR / f"{sid}_centerline.csv")
         cl = cl_df[["axis-0", "axis-1", "axis-2"]].to_numpy(float)
         arclen = cl_df["arclen"].to_numpy(float)
         props = pd.read_csv(props_csv)
         cent = props[["centroid-0", "centroid-1", "centroid-2"]].to_numpy(float)
 
-        s, r = project(cent / DS, cl, arclen)          # in level-3 voxels
+        s, r = project(cent / DS, cl, arclen)          # in level-2 voxels
         props["s_longitudinal"] = s * DS               # back to full-res voxels
         props["r_radial"] = r * DS
         props.to_csv(COORDS_DIR / f"{sid}_label_props_coords.csv", index=False)

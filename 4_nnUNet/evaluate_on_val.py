@@ -23,7 +23,9 @@ _sp = json.loads((root / "nnUNet_preprocessed" / "Dataset006_ratmus8NMJ" / "spli
 val_ids = _sp["val"] if split == "val" else _sp["train"] if split == "train" else _sp["train"] + _sp["val"]
 mapping = json.loads((raw / "chunk_mapping.json").read_text())
 
-p = nnUNetPredictor(tile_step_size=0.5, use_gaussian=True, use_mirroring=True, perform_everything_on_device=True,
+mirror = os.environ.get("NNUNET_MIRROR", "1") == "1"   # set NNUNET_MIRROR=0 to test without test-time mirroring
+step = float(os.environ.get("NNUNET_STEP", "0.5"))     # sliding-window step (fraction of the patch)
+p = nnUNetPredictor(tile_step_size=step, use_gaussian=True, use_mirroring=mirror, perform_everything_on_device=True,
                     device=torch.device('cuda', 0), verbose=False, verbose_preprocessing=False, allow_tqdm=False)
 p.initialize_from_trained_model_folder(model_dir, use_folds=folds, checkpoint_name=ckpt)
 

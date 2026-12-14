@@ -8,8 +8,8 @@ For every chunk in CHUNK_DIR it reports:
 Chunks with label voxels outside the tissue are candidates for false positives (bright debris
 outside the tissue) or places where the low-res mask edge is inaccurate -> look at them first.
 
-The masks come from 4_Postprocessing/compute_mask/tissue_mask_inram.py and are at pyramid level 3
-(8x downsampled), so one mask voxel covers 8x8x8 full-res voxels. Upsampling is nearest-neighbour,
+The masks come from 6_Postprocessing/tissue_mask/tissue_mask_inram.py and are at pyramid level 2
+(4x downsampled), so one mask voxel covers 4x4x4 full-res voxels. Upsampling is nearest-neighbour,
 so expect a few voxels "outside" along the tissue edge even for correct labels.
 
 Run (nnunet-env or daskenv):
@@ -29,10 +29,10 @@ import zarr
 # ---------------- settings ----------------
 ROUND = "round3"
 labeling_dir = Path(r"X:\2026_10_ratmus8\3_Labeling")
-mask_dir = Path(r"X:\2026_10_ratmus8\4_Postprocessing\tissue_masks")
-MASK_PATTERN = "{sample_id}_mask_900_3.zarr"
+mask_dir = Path(r"X:\2026_10_ratmus8\6_Postprocessing\tissue_mask\masks")
+MASK_PATTERN = "{sample_id}_mask_1500_2.zarr"
 CHUNK_SIZE = 256      # full-res chunk size used when the chunks were cut (zarr level 0 chunking)
-MASK_FACTOR = 8       # level 0 -> level 3 downsampling
+MASK_FACTOR = 4       # level 0 -> level 2 downsampling
 # ------------------------------------------
 
 round_name = sys.argv[1] if len(sys.argv) > 1 else ROUND

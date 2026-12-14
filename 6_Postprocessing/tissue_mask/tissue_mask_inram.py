@@ -28,6 +28,7 @@ All three give the same qualitative result (bridge small gaps, drop thin
 structures); they differ in speed, peak memory, and the exact SE shape.
 """
 
+import sys
 import time
 
 import numpy as np
@@ -41,12 +42,13 @@ import os
 # ======================================================================
 # CONFIG -- edit these, then run:  python tissue_mask.py
 # ======================================================================
-THRESHOLD      = 900
+THRESHOLD      = 1500           # 900 (ratmus7 value) let scattered-light haze into the mask; 1500 removes it (2026-12-11)
 
-COMPONENT      = "3"            # array name inside a zarr group (e.g. a pyramid level), or None
+COMPONENT      = sys.argv[1] if len(sys.argv) > 1 else "2"   # pyramid level (2 = 4x downsampled; level 3 no longer used)
 
-CLOSING_RADIUS = 4           # bridge small gaps before isolating the object (voxels)
-OPENING_RADIUS = 4            # remove structures thinner than ~2*radius voxels; 0 to skip
+_LEVEL_SCALE   = 2 ** (3 - int(COMPONENT))   # radii below are in level-3 voxels; scaled so the physical size stays the same
+CLOSING_RADIUS = 8 * _LEVEL_SCALE   # bridge gaps / close dark areas inside the tissue (was 4: dark patches became holes at threshold 1500)
+OPENING_RADIUS = 4 * _LEVEL_SCALE   # remove structures thinner than ~2*radius voxels; 0 to skip
 MIN_SIZE       = 0             # drop connected components smaller than this many voxels (0 = off)
 KEEP_LARGEST   = True          # keep only the largest connected component
 FILL           = True          # fill enclosed interior holes
@@ -198,7 +200,7 @@ if __name__ == "__main__":
     
     # ratmus8: same mask settings as ratmus7, only the paths changed
     root = r"X:\2026_10_ratmus8\1_Data"
-    out_dir = r"X:\2026_10_ratmus8\4_Postprocessing\tissue_masks"
+    out_dir = r"X:\2026_10_ratmus8\6_Postprocessing\tissue_mask\masks"
     os.makedirs(out_dir, exist_ok=True)
 
     for filename in sorted(os.listdir(root)):

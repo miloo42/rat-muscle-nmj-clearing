@@ -11,7 +11,7 @@ For every sample:
 
 Level 3 = 8x, level 2 = 4x downsampled from full resolution.
 Run in daskenv:  python compare_mask_scales.py [sample_id ...]
-Output: 6_Postprocessing/tissue_masks/  (masks, mask_scale_comparison.csv, qc_png/)
+Output: 6_Postprocessing/tissue_mask/masks/ (masks), tissue_mask/ (mask_scale_comparison.csv, qc_png/)
 """
 import os
 import sys
@@ -31,7 +31,7 @@ from tissue_mask_inram import clean_mask, load_volume, write_mask  # identical a
 
 # ---------------- settings ----------------
 data_dir = Path(r"X:\2026_10_ratmus8\1_Data")
-mask_dir = Path(r"X:\2026_10_ratmus8\6_Postprocessing\tissue_masks")
+mask_dir = Path(r"X:\2026_10_ratmus8\6_Postprocessing\tissue_mask\masks")
 THRESHOLD = 900                 # same intensity threshold as level 3
 L3 = dict(closing=4, opening=4)  # level-3 settings (tissue_mask_inram.py)
 SCALE = 2                        # level 3 -> level 2
@@ -61,7 +61,7 @@ def qc_png(img, m_up, m_new, sid, out):
 
 if __name__ == "__main__":
     only = set(sys.argv[1:])
-    (mask_dir / "qc_png").mkdir(exist_ok=True)
+    (mask_dir.parent / "qc_png").mkdir(exist_ok=True)
     rows = []
     for zpath in sorted(data_dir.glob("*.zarr")):
         sid = sample_id_of(zpath)
@@ -105,12 +105,12 @@ if __name__ == "__main__":
             "l2_threshold_pieces": int(n_pieces),
             "l2_build_s": round(t_build, 1),
         })
-        qc_png(img2, up, m2, sid, mask_dir / "qc_png" / f"{sid}_mask_l3up_vs_l2.png")
+        qc_png(img2, up, m2, sid, mask_dir.parent / "qc_png" / f"{sid}_mask_l3up_vs_l2.png")
         print(rows[-1], f"({time.time() - t0:.0f} s)", flush=True)
         del img2, m2, m3, up, only_up, only_new
 
     df = pd.DataFrame(rows)
-    out = mask_dir / "mask_scale_comparison.csv"
+    out = mask_dir.parent / "mask_scale_comparison.csv"
     if out.exists() and only:
         old = pd.read_csv(out)
         df = pd.concat([old[~old.sample_id.isin(df.sample_id)], df])

@@ -109,7 +109,8 @@ Thumbs.db
 
 # raw data and large generated volumes (zarr stores, chunk TIFFs, masks)
 1_Data/
-6_Postprocessing/tissue_masks/*.zarr
+6_Postprocessing/tissue_mask/masks/
+6_Postprocessing/label_quantify/labels_labeled/
 5_Inference/out_*/
 
 *.zarr/
