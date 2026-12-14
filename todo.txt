@@ -1,17 +1,37 @@
 Clear label problems:
 
-16B r2random z27_y3_x3 (training): has a 1-voxel object, probably a stray click.
-17B r3bright z22_y6_x4 (validation): also has a 1-voxel stray object.
+16B r2random z27_y3_x3 (training): has a 1-voxel object, probably a stray click. - done
+17B r3bright z22_y6_x4 (validation): also has a 1-voxel stray object. - done
 
-Disagreements from the validation run, where either the model or the label is wrong:
+Disagreements, where either the model or the label is wrong (full-volume inference, ft100_os66 model, cut at the training/validation chunks):
+image + prediction + disagreement map (1 both, 2 label only, 3 prediction only) for every chunk below in 3_Labeling/to_check/<val|train>/
+(rebuild after editing this list: python 3_Labeling/make_to_check.py), table in 4_nnUNet/evaluation/full_volume_d6_all.csv
 
-17B r3bright z22_y6_x4: the model misses 4 of 15 objects, one of them the stray voxel. The round-1 model also missed them. Check whether the other 3 are real NMJs.
-17L r3bright z11_y4_x3: both models predict about 1,550 voxels against 970 in your label, plus one extra object. Your labels may be too tight there, or there's a missed object. This chunk also had labels outside the tissue mask earlier.
-20B r3bright z22_y2_x3 and 22B r3bright z13_y7_x4: one extra predicted object each. Check whether these are objects you missed.
+disagreement - <chunk>.tif: 1 = in both, 2 = only in your label (the model missed it), 3 = only in the prediction.
+
+Validation:
+17B r3bright z22_y6_x4: 2 of 14 labelled objects missed, 859 label-only voxels (Dice 0.75). The round-1 model also missed them. Check whether they are real NMJs.
+17L r3bright z11_y4_x3: 1,080 predicted vs 970 labelled voxels, 1 extra object. This chunk also had labels outside the tissue mask earlier.
+20B r3bright z22_y2_x3 and 22B r3bright z13_y7_x4: 2 extra predicted objects each. Check whether these are objects you missed.
+23B r3bright z36_y4_x1: label empty, 2 predicted objects (309 voxels).
+
+Training:
+17B random z23_y6_x6 (training, round1): 29 predicted objects vs 5 labelled (1,226 vs 552 voxels), Dice 0.58.
+17B r3bright z8_y5_x3 (training): 24 predicted vs 13 labelled (3,663 vs 2,381 voxels), 12 extra objects, 1 missed.
+17L r3bright z10_y2_x3 (training): 6 predicted vs 1 labelled (314 vs 44 voxels), 5 extra objects. - done
+22B chosen z23_y8_x1 (training, round1): 26 of 229 labelled objects missed, 7 extra. - faint, removed a few uncertain ones
+17L chosen z12_y2_x2 (training, round1): 4 extra objects.
+20B chosen z20_y2_x2 (training, round1): 3 extra objects. - added one, the others are false positives
+17B chosen z13_y5_x4 (training, round1): 2 extra objects.
+16B r2random z27_y3_x3 (training): 2 extra objects.
+20L r2random z11_y1_x5 (training): label empty, 2 predicted objects (41 voxels).
+23B r2random z7_y2_x2 (training): label empty, 1 predicted object (16 voxels).
 
 Not yet labelled:
 
 17L r2random z23_y2_x1 (the blurry one): no semantic map, so it's left out. Label it only if you want blurry data in training.
-All 16 round-4 chunks still have the round-1 model's uncorrected predictions.
 
-done 2x 0 from round4
+
+Round4 is done
+1_2026_09_29_17L_full_630_700_MFS2_2x2_A_50ms_fused_r4bright_z37_y4_x5
+has a lot of dots, very high background, looks like some sort of cell accumulation. only blobs clearly brighter than background were labelled

@@ -4,7 +4,7 @@ Labeling as in ratmus7 4_Postprocessing/label_inram.py: cc3d.connected_component
 connectivity=6 (scipy.ndimage.label fallback, which is also 6-connected by default).
 Objects cut by the chunk border count once per chunk they appear in.
 
-Run in nnunet-env or daskenv:  python count_objects_d6.py
+Run in nnunet-env or daskenv:  python count_objects_d6.py [DatasetXXX_name]   (default Dataset006)
 Output: nnUNet_raw/Dataset006_ratmus8NMJ/object_counts.csv
 """
 import json
@@ -22,7 +22,8 @@ try:
 except ImportError:
     from scipy.ndimage import label
 
-raw_dir = Path(__file__).resolve().parent / "nnUNet_raw" / "Dataset006_ratmus8NMJ"
+import sys
+raw_dir = Path(__file__).resolve().parent / "nnUNet_raw" / (sys.argv[1] if len(sys.argv) > 1 else "Dataset006_ratmus8NMJ")
 mapping = json.loads((raw_dir / "chunk_mapping.json").read_text())
 
 rows = []

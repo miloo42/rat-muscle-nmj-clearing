@@ -15,3 +15,12 @@ class nnUNetTrainer_100epochs_os66(nnUNetTrainer):
         super().__init__(plans, configuration, fold, dataset_json, device)
         self.num_epochs = 100
         self.oversample_foreground_percent = 0.66
+
+
+class nnUNetTrainer_1000epochs_os66(nnUNetTrainer):
+    """2026-12-14: from scratch on Dataset007 (rounds 1-3 train, round 4 val), nnU-Net default length."""
+    def __init__(self, plans: dict, configuration: str, fold: int, dataset_json: dict,
+                 device: torch.device = torch.device('cuda')):
+        super().__init__(plans, configuration, fold, dataset_json, device)
+        self.num_epochs = 1000
+        self.oversample_foreground_percent = 0.66
