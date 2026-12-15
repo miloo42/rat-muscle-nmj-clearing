@@ -1,4 +1,4 @@
-"""Fill 3_Labeling/to_check/ with the chunks listed in the Disagreements section of todo.txt.
+"""Fill 3_Labeling/to_check/ with the chunks listed in the Disagreements section of 3_Labeling/todo.txt.
 
 For every chunk (e.g. '17B r3bright z22_y6_x4') under the 'Validation:' / 'Training:' headings:
   to_check/<val|train>/<chunk>.tiff                    image chunk (copy)
@@ -33,7 +33,7 @@ NAME = re.compile(r"^\d+_(\d{4}_\d\d_\d\d_[^_]+)_.*_z(\d+)_y(\d+)_x(\d+)$")
 
 def todo_chunks():
     """{'val': [...], 'train': [...]} of (sample, tag, zyx) from the Disagreements section."""
-    text = (ROOT / "todo.txt").read_text(encoding="utf-8")
+    text = (LAB / "todo.txt").read_text(encoding="utf-8")
     section = text[text.index("Disagreements"):text.index("Not yet labelled")]
     out, split = {"val": [], "train": []}, None
     for line in section.splitlines():

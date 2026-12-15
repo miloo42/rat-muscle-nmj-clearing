@@ -72,3 +72,11 @@ nnUNetv2_plan_and_preprocess -d 7 -pl nnUNetPlannerResEncM --verify_dataset_inte
 python train_with_watchdog.py 7 3d_fullres 0 --npz -device cuda -p nnUNetResEncUNetMPlans -tr nnUNetTrainer_1000epochs_os66
 # model folder: nnUNet_results\Dataset007_ratmus8NMJ\nnUNetTrainer_1000epochs_os66__nnUNetResEncUNetMPlans__3d_fullres
 # resume after a crash: same command + --c
+# 2026-12-14 18:16: Dataset007 run COLLAPSED (pseudo dice 0 from epoch 2), watchdog killed it at epoch 16.
+# 'os66' turned out to be a no-op with batch 2 (1 of 2 patches forced fg for 0.33 and 0.66) -> history in 3_Labeling/todo.txt
+
+# ---------------- Dataset008: Dataset007 minus 9 pure-background chunks (38 train, 16 val) (2026-12-14) ----------------
+python prepare_ratmus8_d8.py
+nnUNetv2_plan_and_preprocess -d 8 -pl nnUNetPlannerResEncM -c 3d_fullres --clean
+python train_with_watchdog.py 8 3d_fullres 0 --npz -device cuda -p nnUNetResEncUNetMPlans -tr nnUNetTrainer_1000epochs_os100
+# model folder: nnUNet_results\Dataset008_ratmus8NMJ\nnUNetTrainer_1000epochs_os100__nnUNetResEncUNetMPlans__3d_fullres

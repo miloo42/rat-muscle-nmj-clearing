@@ -24,3 +24,14 @@ class nnUNetTrainer_1000epochs_os66(nnUNetTrainer):
         super().__init__(plans, configuration, fold, dataset_json, device)
         self.num_epochs = 1000
         self.oversample_foreground_percent = 0.66
+
+
+class nnUNetTrainer_1000epochs_os100(nnUNetTrainer):
+    """2026-12-14, Dataset008. With batch size 2, nnU-Net forces foreground in round(2 * (1 - p)) patches:
+    p = 0.33 and 0.66 both give 1 of 2 ('os66' was a no-op). p = 1.0 forces both patches (a forced patch from a
+    chunk without foreground is still random)."""
+    def __init__(self, plans: dict, configuration: str, fold: int, dataset_json: dict,
+                 device: torch.device = torch.device('cuda')):
+        super().__init__(plans, configuration, fold, dataset_json, device)
+        self.num_epochs = 1000
+        self.oversample_foreground_percent = 1.0

@@ -35,3 +35,43 @@ Not yet labelled:
 Round4 is done
 1_2026_09_29_17L_full_630_700_MFS2_2x2_A_50ms_fused_r4bright_z37_y4_x5
 has a lot of dots, very high background, looks like some sort of cell accumulation. only blobs clearly brighter than background were labelled
+21L r4bright z14_y2_x5: label intentionally empty, the pre-label was all false positives (bright debris).
+Round 4: 3 chunks were pure background with one hot voxel (17L z13_y5_x5, 22B z15_y1_x4, 21L z27_y0_x0) -> moved to
+round4/removed_noise, replaced by chunks with >= 50% tissue and >= 20 bright voxels (predict_new_chunks.py).
+
+
+======================================================================================================
+Training history (details: 4_nnUNet/commands.txt, evaluations: 4_nnUNet/evaluation/)
+======================================================================================================
+All: nnU-Net v2, ResEnc M plans, 3d_fullres, patch 128^3, batch 2, CT normalisation, SGD lr 0.01 poly, ~200 s/epoch
+on the RTX 2000 Ada. Objects = cc3d connected components (connectivity 6).
+
+2026-12-07  Dataset005 (round 1, 16 chunks, 7 empty), from scratch, 250 epochs, fold 'all'      -> OK
+            'validation' = its own training chunks, so its pseudo dice says nothing about held-out data.
+            On the Dataset006 val chunks: 59/66 objects found, 14 false objects.
+2026-12-08  Dataset006 (rounds 1-3: 39 train, 8 val = one round-3 chunk per sample), from scratch, 250 ep, fold 0
+            -> COLLAPSED: pseudo dice 0.68, 0.47, then 0 from epoch 3; final model predicts nothing. Not used.
+2026-12-09  Dataset006, fine-tuned from the Dataset005 model, 100 epochs ('os66')                 -> BEST MODEL SO FAR
+            nnUNetTrainer_100epochs_os66 fold 0; val: mean Dice 0.885, pooled 0.876, 61/66 found, 3 false.
+            No mirroring 0.881 / step 0.75 identical -> used for full-volume inference (all 8 samples, 2026-12-12).
+            Full-volume predictions cut at the chunks: val mean Dice 0.908, 62/66 found, 7 false;
+            train mean Dice 0.827, 307/335 found, 64 false (-> the disagreement list above).
+2026-12-14  Dataset007 (rounds 1-3 = 47 train, round 4 = 16 val; 396 / 129 objects), from scratch, 1000 ep, 'os66'
+            -> COLLAPSED: pseudo dice 0.67, 0.77, then 0 from epoch 2; watchdog killed it at epoch 16.
+            Train loss kept improving (-0.57) and val loss stayed ~-0.3: the network puts some foreground
+            probability on the NMJs but always < 0.5, so the thresholded prediction is empty.
+
+What we learned (2026-12-14):
+- No custom parameter differs between the runs that worked and the ones that collapsed (only fold, oversampling, data).
+- The fold does not change training, only which chunks are used for the pseudo dice. Fold 0 with a held-out
+  set is strictly better than 'all' + evaluating afterwards (same model, plus a held-out curve to catch collapse).
+- 'os66' did NOTHING: with batch size 2, nnU-Net forces foreground in round(2 * (1 - p)) -> 1 of 2 patches for
+  both 0.33 and 0.66. Only >= 0.75 forces both. A forced patch from an empty chunk is still random, so with half
+  the chunks empty only ~1 in 4 patches contained an NMJ.
+- Empty training chunks (4_nnUNet/cluster_empty_chunks.py, nnUNet_raw/Dataset007_ratmus8NMJ/empty_chunk_clusters/):
+  10 of 24 are pure background outside the tissue (7 of them from round 2; Dataset005 had ~3), 13 are tissue
+  without NMJs (useful negatives), 1 outlier with a saturated bright blob (23B r2random z15_y3_x0).
+  Inference only runs inside the tissue mask, so pure background is useless -> keep only one.
+  Validation (round 4) lies inside the labelled training chunks in intensity features: no domain shift.
+2026-12-14  Dataset008 = Dataset007 minus 9 pure-background chunks (38 train, 15 of them empty; same 16 val),
+            from scratch, 1000 epochs, oversampling 1.0 (both patches forced fg), fold 0, watchdog -> started 18:4x
